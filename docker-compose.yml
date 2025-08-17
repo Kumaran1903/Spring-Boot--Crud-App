@@ -1,0 +1,24 @@
+services:          # Top-level: defines each container (service) you want to run
+  db:              # Service name (can be anything; here it's "db")
+    container_name: postgres          # Actual name you'll see when you run `docker ps`
+    image: postgres:latest            # Use official PostgreSQL image from Docker Hub (latest version)
+    environment:                      # Environment variables for PostgreSQL
+      POSTGRES_USER: kumaran        # Database username to create
+      POSTGRES_PASSWORD: password      # Database password
+      PGDATA: /data/postgres           # Path inside container where PostgreSQL stores data
+    volumes:                           # Persistent storage mapping
+      - db:/data/postgres              # Map Docker volume "db" → /data/postgres inside container
+    ports:                             # Map host ports to container ports
+      - "5332:5432"                    # Host port 5332 → container's default PostgreSQL port 5432
+    networks:                          # Network(s) this service connects to
+      - db
+    restart: unless-stopped            # Auto-restart policy: restart unless explicitly stopped
+
+# Network definitions
+networks:
+  db:
+    driver: bridge                     # "bridge" is the default network mode for container-to-container comms
+
+# Volume definitions (for data persistence)
+volumes:
+  db:
